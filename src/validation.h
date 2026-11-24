@@ -20,6 +20,8 @@
 #include <sync.h>
 #include <versionbits.h>
 
+#include <list>
+
 #include <algorithm>
 #include <exception>
 #include <map>

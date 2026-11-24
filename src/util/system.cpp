@@ -722,7 +722,7 @@ const fs::path &GetBlocksDir()
         return path;
 
     if (gArgs.IsArgSet("-blocksdir")) {
-        path = fs::system_complete(gArgs.GetArg("-blocksdir", ""));
+        path = fs::absolute(fs::path(gArgs.GetArg("-blocksdir", "")));
         if (!fs::is_directory(path)) {
             path = "";
             return path;
@@ -750,7 +750,7 @@ const fs::path &GetDataDir(bool fNetSpecific)
         return path;
 
     if (gArgs.IsArgSet("-datadir")) {
-        path = fs::system_complete(gArgs.GetArg("-datadir", ""));
+        path = fs::absolute(fs::path(gArgs.GetArg("-datadir", "")));
         if (!fs::is_directory(path)) {
             path = "";
             return path;
